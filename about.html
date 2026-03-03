@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Greenfield University - About Us</title>
+
+    <!-- ========== COMPLETE CSS (ALL IN ONE) ========== -->
+    <style>
+        /* ------------------------------------- */
+        /* 1. RESET & BASE STYLES */
+        /* ------------------------------------- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        body {
+            background-color: #fafcff;
+            color: #1a2b3e;
+            line-height: 1.5;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* ------------------------------------- */
+        /* 2. COLOR VARIABLES */
+        /* ------------------------------------- */
+        :root {
+            --primary: #0a2f44;
+            --secondary: #1e6f5c;
+            --accent: #e0b354;
+            --light: #f4f7fb;
+            --white: #ffffff;
+            --shadow: 0 8px 20px rgba(0, 20, 30, 0.08);
+        }
+
+        /* ------------------------------------- */
+        /* 3. TYPOGRAPHY */
+        /* ------------------------------------- */
+        h1,
+        h2,
+        h3 {
+            font-weight: 600;
+            line-height: 1.2;
+            color: var(--primary);
+        }
+
+        h2 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            border-left: 6px solid var(--accent);
+            padding-left: 1rem;
+        }
+
+        h3 {
+            font-size: 1.35rem;
+            color: var(--secondary);
+            margin-bottom: 0.5rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        p {
+            margin-bottom: 1rem;
+            color: #2c4056;
+        }
+
+        /* ------------------------------------- */
+        /* 4. HEADER & NAVIGATION */
+        /* ------------------------------------- */
+        header {
+            background-color: var(--white);
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+            flex-wrap: wrap;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo-placeholder {
+            width: 50px;
+            height: 50px;
+            background-color: var(--secondary);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 1.5rem;
+        }
+
+        .logo-text {
+            font-weight: 700;
+            font-size: 1.4rem;
+            color: var(--primary);
+        }
+
+        .logo-text span {
+            color: var(--secondary);
+        }
+
+        nav ul {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        nav a {
+            font-weight: 500;
+            color: var(--primary);
+            padding: 0.5rem 0.25rem;
+            border-bottom: 3px solid transparent;
+            transition: 0.2s;
+            text-decoration: none;
+        }
+
+        nav a:hover,
+        nav a.active {
+            border-bottom-color: var(--accent);
+            color: var(--secondary);
+        }
+
+        /* ------------------------------------- */
+        /* 5. ABOUT PAGE SPECIFIC COMPONENTS */
+        /* ------------------------------------- */
+
+        /* Hero Section */
+        .about-hero {
+            background: linear-gradient(135deg, #deedf0 0%, #e8f3f5 100%);
+            border-radius: 2rem;
+            padding: 3rem;
+            margin: 2rem 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            align-items: center;
+            box-shadow: var(--shadow);
+        }
+
+        .about-hero-text {
+            flex: 2;
+        }
+
+        .about-hero-placeholder {
+            flex: 1;
+            min-width: 200px;
+            height: 200px;
+            background-color: #c5d5da;
+            border-radius: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 3px dashed var(--secondary);
+            overflow: hidden;
+            padding: 0;
+            position: relative;
+        }
+
+        /* Stats Section */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .stat-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 1.5rem;
+            box-shadow: var(--shadow);
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--secondary);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: var(--primary);
+            font-weight: 500;
+        }
+
+        /* Facility Grid */
+        .facility-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0 3rem;
+        }
+
+        .facility-card {
+            background: var(--white);
+            border-radius: 1.5rem;
+            padding: 1.8rem;
+            box-shadow: var(--shadow);
+        }
+
+        .image-placeholder {
+            width: 100%;
+            height: 150px;
+            background-color: #eaeef3;
+            border-radius: 1rem;
+            margin: 1rem 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px dashed var(--accent);
+            overflow: hidden;
+            padding: 0;
+            position: relative;
+        }
+
+        /* Leadership Grid */
+        .leadership-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0 3rem;
+        }
+
+        .leader-card {
+            background: var(--white);
+            padding: 1.8rem;
+            border-radius: 1.5rem;
+            box-shadow: var(--shadow);
+            text-align: center;
+        }
+
+        .leader-placeholder {
+            width: 120px;
+            height: 120px;
+            background-color: #eaeef3;
+            border-radius: 50%;
+            margin: 0 auto 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px dashed var(--accent);
+            overflow: hidden;
+            padding: 0;
+            position: relative;
+        }
+
+        .leader-name {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .leader-title {
+            color: var(--secondary);
+            font-size: 0.9rem;
+            margin-top: 0.25rem;
+        }
+
+        /* Timeline */
+        .timeline {
+            background: var(--light);
+            border-radius: 2rem;
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+
+        .timeline-item {
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid #d0ddee;
+        }
+
+        .timeline-year {
+            font-weight: 700;
+            color: var(--secondary);
+            min-width: 80px;
+        }
+
+        /* ------------------------------------- */
+        /* 6. IMAGE STYLES - COMPLETE FIX */
+        /* ------------------------------------- */
+
+        /* All images inside placeholders */
+        .about-hero-placeholder img,
+        .image-placeholder img,
+        .leader-placeholder img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            border: none;
+            transition: transform 0.3s ease;
+        }
+
+        /* Specific styles for each placeholder type */
+        .about-hero-placeholder img {
+            border-radius: 1.5rem;
+        }
+
+        .image-placeholder img {
+            border-radius: 1rem;
+        }
+
+        .leader-placeholder img {
+            border-radius: 50%;
+        }
+
+        /* Remove dashed borders when images are present */
+        .about-hero-placeholder:has(img),
+        .image-placeholder:has(img),
+        .leader-placeholder:has(img) {
+            border: none;
+            background: none;
+        }
+
+        /* Hover effects */
+        .about-hero-placeholder:hover img,
+        .image-placeholder:hover img,
+        .leader-placeholder:hover img {
+            transform: scale(1.05);
+            box-shadow: var(--shadow);
+        }
+
+        /* Fallback text for placeholders without images */
+        .about-hero-placeholder:not(:has(img))::before {
+            content: "🏛️ University History";
+            color: var(--primary);
+            opacity: 0.6;
+            font-size: 0.9rem;
+        }
+
+        .image-placeholder:not(:has(img))::before {
+            content: "🖼️ Image Placeholder";
+            color: var(--primary);
+            opacity: 0.6;
+            font-size: 0.9rem;
+        }
+
+        .leader-placeholder:not(:has(img))::before {
+            content: "👤 Profile";
+            color: var(--primary);
+            opacity: 0.6;
+            font-size: 0.9rem;
+        }
+
+        /* ------------------------------------- */
+        /* 7. FOOTER */
+        /* ------------------------------------- */
+        footer {
+            background-color: var(--primary);
+            color: #dddddd;
+            padding: 2rem 0;
+            margin-top: 2rem;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .footer-links a {
+            color: #f0f0f0;
+            margin-right: 2rem;
+            font-size: 0.95rem;
+            text-decoration: none;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent);
+        }
+
+        .copyright {
+            font-size: 0.9rem;
+            color: #b0c4d9;
+        }
+
+        /* ------------------------------------- */
+        /* 8. RESPONSIVE DESIGN */
+        /* ------------------------------------- */
+        @media (max-width: 700px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            nav ul {
+                gap: 1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+                padding: 1rem 0;
+            }
+
+            .about-hero {
+                flex-direction: column;
+                text-align: center;
+                padding: 2rem;
+            }
+
+            .timeline-item {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+
+            .footer-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .footer-links a {
+                margin: 0 1rem;
+            }
+
+            .leader-placeholder {
+                width: 100px;
+                height: 100px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .facility-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .leadership-grid {
+                grid-template-columns: 1fr;
+            }
+
+            h2 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- ========== HEADER ========== -->
+    <header>
+        <div class="container header-content">
+            <div class="logo-area">
+                <div class="logo-placeholder">GU</div>
+                <img src="log 3.png" alt="">
+                <div class="logo-text">Greenfield <span>University</span></div>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html" class="active">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ========== MAIN CONTENT ========== -->
+    <main>
+        <div class="container">
+            <!-- Hero Section -->
+            <div class="about-hero">
+                <div class="about-hero-text">
+                    <h2>About Greenfield University</h2>
+                    <p style="font-size: 1.2rem;">Founded in 1995, the Faculty of Computing and Mathematics has produced
+                        over 5,000 graduates now working in tech, finance, and research across East Africa and beyond.
+                    </p>
+                    <p>We believe mathematics is the language of computing. Our programmes integrate theory with
+                        hands-on projects, preparing students for the digital economy.</p>
+                </div>
+                <div class="about-hero-placeholder">
+                    <!-- Replace src with your actual image path -->
+                    <img src="download 1.jpg" alt="University History">
+                </div>
+            </div>
+
+            <!-- Statistics -->
+            <h2>By The Numbers</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">5000+</div>
+                    <div class="stat-label">Alumni Worldwide</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">95%</div>
+                    <div class="stat-label">Graduate Employment</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">40+</div>
+                    <div class="stat-label">Faculty Members</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">15</div>
+                    <div class="stat-label">Research Groups</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">25+</div>
+                    <div class="stat-label">Industry Partners</div>
+                </div>
+            </div>
+
+            <!-- Teaching & Research -->
+            <h2>Teaching Excellence</h2>
+            <div class="facility-grid">
+                <div class="facility-card">
+                    <h3>Expert Faculty</h3>
+                    <div class="image-placeholder">
+                        <!-- Replace src with your actual image path -->
+                        <img src="Expert faculty.jpg" alt="Professors">
+                    </div>
+                    <p>Our staff include Fulbright scholars, PhDs from top universities, and industry veterans from
+                        Google and IBM.</p>
+                </div>
+                <div class="facility-card">
+                    <h3>Research Centres</h3>
+                    <div class="image-placeholder">
+                        <!-- Replace src with your actual image path -->
+                        <img src="Research center.jpg" alt="Research center">
+                    </div>
+                    <p>Active research in cryptography, AI ethics, mathematical modelling, and human-centred computing.
+                    </p>
+                </div>
+                <div class="facility-card">
+                    <h3>Modern Facilities</h3>
+                    <div class="image-placeholder">
+                        <!-- Replace src with your actual image path -->
+                        <img src="Modern facility.jpg" alt="modern facility">
+                    </div>
+                    <p>24/7 access to computing labs, mathematics common room, and dedicated project spaces.</p>
+                </div>
+            </div>
+
+            <!-- History Timeline -->
+            <div class="timeline">
+                <h3>Our Journey</h3>
+                <div class="timeline-item">
+                    <div class="timeline-year">1995</div>
+                    <div>University founded with 120 students</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">2005</div>
+                    <div>Faculty of Computing established</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">2015</div>
+                    <div>Research centre for Data Science opened</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">2024</div>
+                    <div>New computing complex inaugurated</div>
+                </div>
+            </div>
+
+            <!-- Leadership -->
+            <h2>Faculty Leadership</h2>
+            <div class="leadership-grid">
+                <div class="leader-card">
+                    <div class="leader-placeholder">
+                        <!-- Replace with your actual image path -->
+                        <img src="prof 1.jpg" alt="">
+                    </div>
+                    <div class="leader-name">Prof. Misbaah Ramadhani mallya</div>
+                    <div class="leader-title">Dean, Faculty of Computing</div>
+                </div>
+
+                <div class="leader-card">
+                    <div class="leader-placeholder">
+                        <!-- Replace with your actual image path -->
+                        <img src="Prof 2.jpg" alt="">
+                    </div>
+                    <div class="leader-name">Dr. Idd yusuph hussenin</div>
+                    <div class="leader-title">Head, Computer Science</div>
+                </div>
+
+                <div class="leader-card">
+                    <div class="leader-placeholder">
+                        <!-- Replace with your actual image path -->
+                        <img src="prof 3.jpg" alt="Dr. Antony stev antony">
+                    </div>
+                    <div class="leader-name">Dr. Antony stev antony</div>
+                    <div class="leader-title">Head, Mathematics</div>
+                </div>
+
+                <div class="leader-card">
+                    <div class="leader-placeholder">
+                        <!-- Replace with your actual image path -->
+                        <img src="prof 4.jpg" alt="Prof. Gyan hoah majura">
+                    </div>
+                    <div class="leader-name">Prof. Gyan hoah majura</div>
+                    <div class="leader-title">Research Director</div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- ========== FOOTER ========== -->
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-links">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="contact.html">Contact</a>
+            </div>
+            <div class="copyright">
+                © 2026 Greenfield University – Faculty of Computing and Mathematics
+            </div>
+        </div>
+    </footer>
+</body>
+
+</html>

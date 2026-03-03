@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Greenfield University - Home</title>
+    
+    <!-- ========== HOME PAGE CSS ONLY ========== -->
+    <style>
+        /* ------------------------------------- */
+        /* 1. RESET & BASE STYLES                */
+        /* ------------------------------------- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        body {
+            background-color: #fafcff;
+            color: #1a2b3e;
+            line-height: 1.5;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* ------------------------------------- */
+        /* 2. COLOR VARIABLES (HOME PAGE THEME)  */
+        /* ------------------------------------- */
+        :root {
+            --primary: #0a2f44;      /* Deep navy */
+            --secondary: #1e6f5c;    /* Teal green */
+            --accent: #e0b354;        /* Warm gold */
+            --light: #f4f7fb;
+            --white: #ffffff;
+            --shadow: 0 8px 20px rgba(0, 20, 30, 0.08);
+        }
+
+        /* ------------------------------------- */
+        /* 3. TYPOGRAPHY                         */
+        /* ------------------------------------- */
+        h1, h2, h3 {
+            font-weight: 600;
+            line-height: 1.2;
+            color: var(--primary);
+        }
+
+        h1 { font-size: 2.5rem; }
+        h2 { 
+            font-size: 2rem; 
+            margin-bottom: 1.5rem; 
+            border-left: 6px solid var(--accent); 
+            padding-left: 1rem; 
+        }
+        h3 { 
+            font-size: 1.35rem; 
+            color: var(--secondary); 
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* ------------------------------------- */
+        /* 4. HEADER & NAVIGATION (HOME)         */
+        /* ------------------------------------- */
+        header {
+            background-color: var(--white);
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+            flex-wrap: wrap;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo-placeholder {
+            width: 50px;
+            height: 50px;
+            background-color: var(--secondary);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 1.5rem;
+            overflow: hidden; /* This ensures image stays inside rounded corners */
+        }
+
+        /* NEW: Style for images inside logo */
+        .logo-placeholder img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* Makes image cover the area without stretching */
+            border-radius: 12px;
+        }
+
+        .logo-text {
+            font-weight: 700;
+            font-size: 1.4rem;
+            color: var(--primary);
+        }
+        .logo-text span {
+            color: var(--secondary);
+        }
+
+        nav ul {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        nav a {
+            font-weight: 500;
+            color: var(--primary);
+            padding: 0.5rem 0.25rem;
+            border-bottom: 3px solid transparent;
+            transition: 0.2s;
+            text-decoration: none;
+        }
+
+        nav a:hover, nav a.active {
+            border-bottom-color: var(--accent);
+            color: var(--secondary);
+        }
+
+        /* ------------------------------------- */
+        /* 5. HOME PAGE SPECIFIC COMPONENTS      */
+        /* ------------------------------------- */
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #e1eaf1 0%, #f4f9ff 100%);
+            border-radius: 2rem;
+            padding: 3rem 2.5rem;
+            margin: 2rem 0 3rem;
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .hero-text {
+            flex: 1 1 300px;
+        }
+
+        .hero-text h2 {
+            border-left: none;
+            padding-left: 0;
+            font-size: 2.2rem;
+        }
+
+        .hero-placeholder {
+            flex: 0 0 260px;
+            height: 180px;
+            background-color: #cddbe8;
+            border-radius: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-weight: 500;
+            border: 3px dashed var(--secondary);
+            overflow: hidden; /* For images */
+        }
+
+        /* NEW: Style for images in hero */
+        .hero-placeholder img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 1.9rem; /* Slightly less than parent to fit */
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            background-color: var(--secondary);
+            color: white;
+            font-weight: 600;
+            padding: 0.75rem 2rem;
+            border-radius: 60px;
+            text-decoration: none;
+            box-shadow: 0 4px 8px rgba(0,80,70,0.2);
+            transition: 0.2s;
+        }
+        .btn:hover {
+            background-color: #145c4b;
+            transform: translateY(-3px);
+        }
+
+        /* Card Grid */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0 3rem;
+        }
+
+        .card {
+            background: var(--white);
+            border-radius: 1.8rem;
+            padding: 1.8rem 1.5rem;
+            box-shadow: var(--shadow);
+            transition: 0.2s;
+            
+    
+        }
+        .card:hover {
+            box-shadow: 0 12px 30px rgba(0, 20, 30, 0.15);
+            transform: translateY(-5px);
+        }
+        .image-placeholder {
+            width: 100%;
+            height: 150px;
+            background-color: #eaeef3;
+            border-radius: 1rem;
+            margin: 1.2rem 0 0.8rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            border: 2px dashed var(--accent);
+            overflow: hidden; /* For images */
+        }
+
+        /* NEW: Style for images in cards */
+        .image-placeholder img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 0.9rem;
+        }
+
+        /* Event Section */
+        .event-section {
+            background: var(--light);
+            border-radius: 2rem;
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+
+        /* Features Grid */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .feature-item {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 1rem;
+            box-shadow: var(--shadow);
+        }
+
+        /* ------------------------------------- */
+        /* 6. FOOTER (HOME)                      */
+        /* ------------------------------------- */
+        footer {
+            background-color: var(--primary);
+            color: #dddddd;
+            padding: 2rem 0;
+            margin-top: 2rem;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .footer-links a {
+            color: #f0f0f0;
+            margin-right: 2rem;
+            font-size: 0.95rem;
+            text-decoration: none;
+        }
+        .footer-links a:hover {
+            color: var(--accent);
+        }
+
+        .copyright {
+            font-size: 0.9rem;
+            color: #b0c4d9;
+        }
+
+        /* ------------------------------------- */
+        /* 7. RESPONSIVE DESIGN (HOME)           */
+        /* ------------------------------------- */
+        @media (max-width: 700px) {
+            .header-content { 
+                flex-direction: column; 
+            }
+            nav ul { 
+                gap: 1rem; 
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            h1 { 
+                font-size: 2rem; 
+            }
+            .hero {
+                padding: 2rem 1.5rem;
+            }
+            .hero-placeholder {
+                flex: 1 1 100%;
+            }
+            .footer-content {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ========== HEADER ========== -->
+    <header>
+        <div class="container header-content">
+            <div class="logo-area">
+                <div class="logo-placeholder">
+                    <!-- YOUR IMAGE IS HERE - NOW IT WILL DISPLAY -->
+                    <img src="log 3.png" alt="Greenfield University Logo">
+                </div>
+                <div class="logo-text">Greenfield <span>University</span></div>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html" class="active">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ========== MAIN CONTENT (HOME) ========== -->
+    <main>
+        <div class="container">
+            <!-- Hero Section -->
+            <div class="hero">
+                <div class="hero-text">
+                    <h2>Where computing meets mathematics</h2>
+                    <p style="font-size: 1.2rem;">Faculty of Computing and Mathematical Sciences — research-led teaching, modern labs, and industry connections.</p>
+                    <a href="about.html" class="btn">Explore programmes</a>
+                </div>
+                <div class="hero-placeholder">
+                    <!-- YOU CAN ADD ANOTHER IMAGE HERE -->
+                    <img src="download 1.jpg" alt="Campus View">
+                    <!-- To add image, replace the line above with: -->
+                    <!-- <img src="campus.jpg" alt="Campus"> -->
+                </div>
+            </div>
+
+            <!-- Programs Section -->
+            <h2>Our Programs</h2>
+            <div class="card-grid">
+                <div class="card">
+                    <h3>BSc Computer Science</h3>
+                    <p>AI, cybersecurity, software engineering — built on strong mathematical foundations.</p>
+                    <div class="image-placeholder">
+                        <img src="Workshop.jpg" alt="Coding Workshop">
+                        <!-- Replace with: <img src="coding.jpg" alt="Coding Workshop"> -->
+                    </div>
+                </div>
+                <div class="card">
+                    <h3>BSc Mathematics & Data</h3>
+                    <p>Pure maths, statistics, machine learning. Double degree options available.</p>
+                    <div class="image-placeholder">
+                    <img src="Data lab.jpg" alt="Mathematics Lecture">
+                    </div>
+                </div>
+                <div class="card">
+                    <h3>BSc Information Technology</h3>
+                    <p>Networks, cloud computing, database management with mathematics minor.</p>
+                    <div class="image-placeholder">
+                        <img src="IT lab.jpg" alt="IT Lab">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Events Section -->
+            <div class="event-section">
+                <h3>Upcoming Events</h3>
+                <p><strong>▸ Code & Algorithms Hackathon</strong> – March 15, 2026</p>
+                <p><strong>▸ Women in STEM Symposium</strong> – April 2, 2026</p>
+                <p><strong>▸ Mathematics Colloquium</strong> – April 10, 2026</p>
+                <div class="image-placeholder" style="height: 100px;">
+                    <img src="Events calendar.png" alt="Events Calendar">
+                </div>
+            </div>
+
+            <!-- Why Choose Us -->
+            <h2>Why Greenfield?</h2>
+            <div class="features-grid">
+                <div class="feature-item">
+                    <h3>📍 Modern Campus</h3>
+                    <p>New computing complex opened 2024</p>
+                </div>
+                <div class="feature-item">
+                    <h3>👥 Industry Links</h3>
+                    <p>Google, Microsoft, local tech hubs</p>
+                </div>
+                <div class="feature-item">
+                    <h3>🎓 95% Employment</h3>
+                    <p>Within 6 months of graduation</p>
+                </div>
+                <div class="feature-item">
+                    <h3>🔬 Research Active</h3>
+                    <p>40+ faculty, 15 research groups</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- ========== FOOTER ========== -->
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-links">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="contact.html">Contact</a>
+            </div>
+            <div class="copyright">
+                © 2026 Greenfield University – Faculty of Computing and Mathematics
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

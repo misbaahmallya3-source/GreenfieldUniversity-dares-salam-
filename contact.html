@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Greenfield University - Contact Us</title>
+
+    <!-- ========== CONTACT PAGE CSS ONLY ========== -->
+    <style>
+        /* ------------------------------------- */
+        /* 1. RESET & BASE STYLES                */
+        /* ------------------------------------- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        body {
+            background-color: #fafcff;
+            color: #1a2b3e;
+            line-height: 1.5;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* ------------------------------------- */
+        /* 2. COLOR VARIABLES (CONTACT PAGE)     */
+        /* ------------------------------------- */
+        :root {
+            --primary: #0a2f44;
+            --secondary: #1e6f5c;
+            --accent: #e0b354;
+            --light: #f4f7fb;
+            --white: #ffffff;
+            --shadow: 0 8px 20px rgba(0, 20, 30, 0.08);
+        }
+
+        /* ------------------------------------- */
+        /* 3. TYPOGRAPHY (CONTACT)               */
+        /* ------------------------------------- */
+        h2 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            border-left: 6px solid var(--accent);
+            padding-left: 1rem;
+            color: var(--primary);
+        }
+
+        h3 {
+            font-size: 1.35rem;
+            color: var(--secondary);
+            margin-bottom: 0.5rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* ------------------------------------- */
+        /* 4. HEADER & NAVIGATION (CONTACT)      */
+        /* ------------------------------------- */
+        header {
+            background-color: var(--white);
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+            flex-wrap: wrap;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo-placeholder {
+            width: 50px;
+            height: 50px;
+            background-color: var(--secondary);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 1.5rem;
+        }
+
+        .logo-text {
+            font-weight: 700;
+            font-size: 1.4rem;
+            color: var(--primary);
+        }
+
+        .logo-text span {
+            color: var(--secondary);
+        }
+
+        nav ul {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        nav a {
+            font-weight: 500;
+            color: var(--primary);
+            padding: 0.5rem 0.25rem;
+            border-bottom: 3px solid transparent;
+            transition: 0.2s;
+            text-decoration: none;
+        }
+
+        nav a:hover,
+        nav a.active {
+            border-bottom-color: var(--accent);
+            color: var(--secondary);
+        }
+
+        /* ------------------------------------- */
+        /* 5. CONTACT PAGE SPECIFIC COMPONENTS   */
+        /* ------------------------------------- */
+
+        /* Contact Cards Grid */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .contact-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 1.5rem;
+            box-shadow: var(--shadow);
+            text-align: center;
+            transition: transform 0.2s;
+        }
+
+        .contact-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .contact-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .contact-card h3 {
+            color: var(--secondary);
+            margin-bottom: 1rem;
+        }
+
+        .contact-card p {
+            color: var(--primary);
+            line-height: 1.8;
+        }
+
+        .contact-detail {
+            font-weight: 500;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 2px solid var(--light);
+        }
+
+        /* Map Placeholder */
+        .map-container {
+            margin: 3rem 0;
+        }
+
+        .map-placeholder {
+            background: linear-gradient(145deg, #e8eef3, #d5dee8);
+            height: 350px;
+            border-radius: 2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin: 1rem 0 2rem;
+            box-shadow: var(--shadow);
+        }
+
+        .map-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Form Placeholder */
+        .form-section {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 3px;
+            margin: 3rem 0;
+            box-shadow: var(--shadow);
+        }
+
+        .form-row {
+            margin-bottom: 1.8rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+            font-weight: 500;
+        }
+
+        .form-field {
+            width: 100%;
+            padding: 1rem;
+            border: 4px solid #e0e7ef;
+            border-radius: 5px;
+            background: #f9fbfd;
+            color: #aaa;
+
+
+        }
+
+        .submit-btn {
+            background: var(--secondary);
+            color: white;
+            border: none;
+            padding: 1rem 3rem;
+            border-radius: 2rem;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .submit-btn:hover {
+            background: #145c4b;
+            transform: translateY(-2px);
+        }
+
+        /* Social Media */
+        .social-section {
+            background: var(--light);
+            padding: 2rem;
+            border-radius: 2rem;
+            margin: 3rem 0;
+            text-align: center;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 3rem;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin: 1.5rem 0;
+            flex-wrap: wrap;
+        }
+
+        .social-icon {
+            background: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow);
+            transition: 0.2s;
+        }
+
+        .social-icon:hover {
+            background: var(--secondary);
+            color: white;
+            transform: scale(1.1);
+        }
+
+        /* Office Hours */
+        .hours-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 2rem;
+            margin: 2rem 0;
+            box-shadow: var(--shadow);
+        }
+
+        .hours-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .hours-item {
+            padding: 0.5rem;
+            border-left: 3px solid var(--accent);
+        }
+
+        .day {
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .time {
+            color: var(--secondary);
+        }
+
+        .image-placeholder {
+            width: 100%;
+            height: 100px;
+            background-color: #eaeef3;
+            border-radius: 1rem;
+            margin: 1rem 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* FAQ Section */
+        .faq-item {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 1rem;
+            margin-bottom: 1rem;
+            box-shadow: var(--shadow);
+        }
+
+        .faq-question {
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        /* ------------------------------------- */
+        /* 6. FOOTER (CONTACT)                   */
+        /* ------------------------------------- */
+        footer {
+            background-color: var(--primary);
+            color: #dddddd;
+            padding: 2rem 0;
+            margin-top: 2rem;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .footer-links a {
+            color: #f0f0f0;
+            margin-right: 2rem;
+            font-size: 0.95rem;
+            text-decoration: none;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent);
+        }
+
+        .copyright {
+            font-size: 0.9rem;
+            color: #b0c4d9;
+        }
+
+        /* ------------------------------------- */
+        /* 7. RESPONSIVE DESIGN (CONTACT)        */
+        /* ------------------------------------- */
+        @media (max-width: 700px) {
+            .header-content {
+                flex-direction: column;
+            }
+
+            nav ul {
+                gap: 1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .social-icons {
+                gap: 1rem;
+            }
+
+            .footer-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .footer-links a {
+                margin: 0 1rem;
+            }
+
+            .form-section {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- ========== HEADER ========== -->
+    <header>
+        <div class="container header-content">
+            <div class="logo-area">
+                <div class="logo-placeholder">GU</div>
+                <img src="log 3.png" alt="">
+                <div class="logo-text">Greenfield <span>University</span></div>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html" class="active">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ========== MAIN CONTENT (CONTACT) ========== -->
+    <main>
+        <div class="container">
+            <h2>Get in Touch</h2>
+
+            <!-- Contact Cards -->
+            <div class="contact-grid">
+                <div class="contact-card">
+                    <div class="contact-icon">📍</div>
+                    <h3>Visit Us</h3>
+                    <p>Greenfield University<br>Faculty of Computing<br>Kilimanjaro Road<br>Dar es Salaam, Tanzania</p>
+                    <div class="contact-detail">P.O. Box 12345</div>
+                    <div class="image-placeholder" style="height: 60px;">🗺️ [ Location Map ]</div>
+                </div>
+
+                <div class="contact-card">
+                    <div class="contact-icon">📞</div>
+                    <h3>Call Us</h3>
+                    <p><strong>Admissions:</strong><br>+255 718 237 959</p>
+                    <p><strong>Faculty Office:</strong><br>+255 778 226 133</p>
+                    <div class="contact-detail">Mon–Fri, 9am–4pm</div>
+                    <div class="image-placeholder" style="height: 60px;">📱 [ Phone ]</div>
+                </div>
+
+                <div class="contact-card">
+                    <div class="contact-icon">✉️</div>
+                    <h3>Email Us</h3>
+                    <p><strong>General:</strong><br>info@greenfield.ac.tz</p>
+                    <p><strong>Admissions:</strong><br>admissions@greenfield.ac.tz</p>
+                    <p><strong>Support:</strong><br>help@greenfield.ac.tz</p>
+                    <div class="image-placeholder" style="height: 60px;">📧 [ Email ]</div>
+                </div>
+
+                <div class="contact-card">
+                    <div class="contact-icon">💬</div>
+                    <h3>Live Chat</h3>
+                    <p>Chat with our student ambassadors</p>
+                    <p><strong>Available:</strong><br>Mon-Fri, 10am-6pm</p>
+                    <div class="contact-detail">Click to start chat</div>
+                    <div class="image-placeholder" style="height: 60px;">💭 [ Chat ]</div>
+                </div>
+            </div>
+
+            <!-- Map Section -->
+            <div class="map-container">
+                <h2>Find Us</h2>
+                <div class="map-placeholder">
+                    <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d12634.827364563289!2d37.65432!3d-3.45678!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zM8KwMjcnMjQuNCJTIDM3wrAzOScxNS4wIkU!5e0!3m2!1sen!2s!4v1234567890123!5m2!1sen!2s"
+                        style="height: 350px;
+            border-radius: 2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 350%;
+            margin bottom: 2rem;
+            box-shadow: var(--shadow);">📍 Kilimanjaro Road, Dar es Salaam
+                </div>
+            </div>
+        </div>
+
+        <!-- Contact Form -->
+        <div class="form-section">
+            <h3>Send us a message</h3>
+            <p style="margin-bottom: 2rem;">We'll respond within 24 hours</p>
+
+            <div class="form-row">
+                <label class="form-label">Full Name *</label>
+                <input class="input" type="text" placeholder="Enter your full name">
+            </div>
+
+            <div class="form-row">
+                <label class="form-label">Email Address *</label>
+                <input class="input" type="email" placeholder="Enter your email address">
+            </div>
+
+            <div class="form-row">
+                <label class="form-label">Phone Number</label>
+                <input class="input" type="tel" placeholder="Enter your phone number">
+            </div>
+
+            <div class="form-row">
+                <label class="form-label">Subject *</label>
+                <input class="input" type="text" placeholder="Enter subject">
+            </div>
+
+            <div class="form-row">
+                <label class="form-label">Message *</label>
+                <textarea class="input" style="height: 120px;" placeholder="Enter your message here..."></textarea>
+            </div>
+
+            <button class="submit-btn">Send Message</button>
+            <p style="margin-top: 1rem; color: #666; font-size: 0.9rem;"><em>Note: This is a placeholder form. Connect
+                    to your preferred form handler.</em></p>
+        </div>
+
+        <!-- Social Media -->
+        <div class="social-section">
+            <h3>Connect With Us</h3>
+            <div class="social-icons">
+                <div class="social-icon">📘</div>
+                <div class="social-icon">🐦</div>
+                <div class="social-icon">📷</div>
+                <div class="social-icon">💼</div>
+                <div class="social-icon">▶️</div>
+            </div>
+            <div class="image-placeholder" style="height: 60px;">[ Social Media Feeds ]</div>
+        </div>
+
+        <!-- Office Hours -->
+        <div class="hours-card">
+            <h3>Office Hours</h3>
+            <div class="hours-grid">
+                <div class="hours-item">
+                    <div class="day">Monday - Thursday</div>
+                    <div class="time">8:00 AM - 6:00 PM</div>
+                </div>
+                <div class="hours-item">
+                    <div class="day">Friday</div>
+                    <div class="time">8:00 AM - 4:00 PM</div>
+                </div>
+                <div class="hours-item">
+                    <div class="day">Saturday</div>
+                    <div class="time">9:00 AM - 1:00 PM</div>
+                </div>
+                <div class="hours-item">
+                    <div class="day">Sunday</div>
+                    <div class="time">Closed</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- FAQ Section -->
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-item">
+            <div class="faq-question">❓ How do I apply for a program?</div>
+            <p>Visit our Admissions portal or contact the admissions office at admissions@greenfield.ac.tz</p>
+        </div>
+        <div class="faq-item">
+            <div class="faq-question">❓ When is the application deadline?</div>
+            <p>For September intake: July 31st. For January intake: November 30th.</p>
+        </div>
+        <div class="faq-item">
+            <div class="faq-question">❓ Do you offer scholarships?</div>
+            <p>Yes, we offer merit-based and need-based scholarships. Contact the financial aid office.</p>
+        </div>
+        </div>
+    </main>
+
+    <!-- ========== FOOTER ========== -->
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-links">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="contact.html">Contact</a>
+            </div>
+            <div class="copyright">
+                © 2026 Greenfield University – Faculty of Computing and Mathematics
+            </div>
+        </div>
+    </footer>
+</body>
+
+</html>
